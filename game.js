@@ -6,6 +6,10 @@
   const overlay = document.getElementById("gameOverlay");
   const overlayButton = document.getElementById("overlayButton");
   const moveButtons = Array.from(document.querySelectorAll(".move-button[data-dx]"));
+  const filterButtons = [
+    document.getElementById("rotateFilterLeft"),
+    document.getElementById("rotateFilterRight")
+  ];
   const soundButton = document.getElementById("soundButton");
   const hudMessage = document.getElementById("hudMessage");
 
@@ -218,6 +222,13 @@
     const nextX = state.player.x + dx;
     const nextY = state.player.y + dy;
     const tile = tileAt(nextX, nextY);
+    if (tile === "P" && state.filterAngle !== levels[state.levelIndex].filterTarget) {
+      const target = levels[state.levelIndex].filterTarget;
+      setMessage(`Polarizer gate locked — align the analyzer to ${target}° first.`, "danger");
+      document.getElementById("effectMessage").textContent = `Gate locked: align to ${target}°`;
+      playTone("blocked");
+      return;
+    }
     if (tile === "#") {
       document.getElementById("effectMessage").textContent = "Solid ice — choose another route.";
       playTone("blocked");
@@ -260,6 +271,21 @@
     }
   }
 
+  function rotateFilter(direction) {
+    if (state.phase !== "playing" || state.movesLeft <= 0) return;
+    state.filterAngle = (state.filterAngle + direction * 15 + 360) % 360;
+    state.movesLeft -= 1;
+    const aligned = state.filterAngle === levels[state.levelIndex].filterTarget;
+    setMessage(
+      aligned ? `Analyzer aligned at ${state.filterAngle}° — polarized gate unlocked.` : `Analyzer rotated to ${state.filterAngle}°. Gate target: ${levels[state.levelIndex].filterTarget}°.`,
+      aligned ? "good" : "info"
+    );
+    document.getElementById("effectMessage").textContent = aligned ? "Polarized gate unlocked." : `Analyzer angle: ${state.filterAngle}°`;
+    playTone("rotate");
+    updateHud();
+    if (state.movesLeft <= 0) finishLevel(false, "Move budget exhausted while rotating the analyzer.");
+  }
+
   function updateHud() {
     const level = levels[state.levelIndex] || levels[0];
     const maxMoves = level.moves;
@@ -269,7 +295,15 @@
     document.getElementById("integrityValue").textContent = `${"♥ ".repeat(Math.max(0, state.integrity))}${"♡ ".repeat(Math.max(0, 3 - state.integrity))}`.trim();
     document.getElementById("refundValue").textContent = state.refunds;
     document.getElementById("droneCoords").textContent = `${String.fromCharCode(65 + state.player.x)}${state.player.y + 1}`;
+    document.getElementById("filterAngleValue").textContent = state.filterAngle;
+    document.getElementById("filterTargetValue").textContent = level.filterTarget;
+    document.getElementById("filterDial").style.setProperty("--filter-angle", `${state.filterAngle}deg`);
+    const aligned = state.filterAngle === level.filterTarget;
+    const filterStatus = document.getElementById("filterStatus");
+    filterStatus.textContent = aligned ? "Gate aligned" : "Gate locked";
+    filterStatus.dataset.aligned = String(aligned);
     moveButtons.forEach((button) => { button.disabled = state.phase !== "playing"; });
+    filterButtons.forEach((button) => { button.disabled = state.phase !== "playing" || state.movesLeft <= 0; });
   }
 
   function setMessage(text, tone) {
