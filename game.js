@@ -46,9 +46,9 @@
   const state = {
     phase: "menu",
     levelIndex: 0,
-    map: [],
+    map: levels[0].map.map((row) => row.split("")),
     player: { x: 1, y: 1 },
-    movesLeft: 0,
+    movesLeft: levels[0].moves,
     integrity: 3,
     refunds: 0,
     collected: new Set(),
