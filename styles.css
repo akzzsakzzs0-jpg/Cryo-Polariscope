@@ -62,7 +62,12 @@ h1 span { color: var(--cyan); text-shadow: 0 0 24px rgba(98, 229, 245, .32); }
   background: var(--panel);
   box-shadow: 0 20px 70px rgba(0, 0, 0, .24);
 }
-.stage { position: relative; min-width: 0; }
+.stage {
+  position: relative;
+  min-width: 0;
+  border-color: rgba(255, 105, 125, .72);
+  box-shadow: 0 0 0 1px rgba(255, 105, 125, .08), 0 20px 70px rgba(0, 0, 0, .24), 0 0 24px rgba(255, 72, 96, .12);
+}
 .stage-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .74rem; font-weight: 800; letter-spacing: .1em; }
 .live { display: inline-flex; align-items: center; gap: 8px; color: #a9e8d0; font-weight: 600; letter-spacing: .04em; }
 .live-dot { width: 6px; height: 6px; }
