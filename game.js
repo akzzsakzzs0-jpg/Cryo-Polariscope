@@ -147,7 +147,7 @@
     overlayButton.textContent = button;
     state.overlayAction = action;
     overlay.classList.remove("hidden");
-    overlayButton.focus();
+    overlayButton.focus({ preventScroll: true });
   }
 
   function finishLevel(won, reason) {
