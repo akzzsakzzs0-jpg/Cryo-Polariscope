@@ -224,7 +224,7 @@
     const tile = tileAt(nextX, nextY);
     if (tile === "P" && state.filterAngle !== levels[state.levelIndex].filterTarget) {
       const target = levels[state.levelIndex].filterTarget;
-      setMessage(`Polarizer gate locked — align the analyzer to ${target}° first.`, "danger");
+      setMessage(`Polarizer gate locked — align the analyzer to ${target}° first.`, "info");
       document.getElementById("effectMessage").textContent = `Gate locked: align to ${target}°`;
       playTone("blocked");
       return;
