@@ -29,13 +29,13 @@
           <span class="live"><span class="live-dot"></span> Cryo link stable</span>
         </div>
         <div class="canvas-wrap">
-          <canvas id="gameCanvas" aria-label="Grid maze. Move the drone to the green exit, collect cyan move refunds, and avoid red frost fractures."></canvas>
+          <canvas id="gameCanvas" aria-label="Grid maze. Rotate the analyzer to align the polarized gate, then reach the green exit. Collect refunds and avoid fractures."></canvas>
           <div class="overlay" id="gameOverlay">
             <div class="overlay-card">
               <div class="overlay-icon" id="overlayIcon" aria-hidden="true">❄</div>
               <p class="eyebrow" id="overlayEyebrow">Mission briefing</p>
               <h2 id="overlayTitle">The ice is shifting</h2>
-              <p id="overlayMessage">Reach the extraction beacon before your move budget runs out. Refund crystals add moves; frost fractures cost moves and integrity.</p>
+              <p id="overlayMessage">Reach the extraction beacon before your move budget runs out. Rotate the analyzer to align the polarized gate. Refund crystals add moves; frost fractures cost moves and integrity.</p>
               <button class="primary-button" id="overlayButton">Start Level 1</button>
             </div>
           </div>
@@ -56,7 +56,7 @@
         <section class="hud-grid" aria-label="Mission HUD">
           <div class="metric budget-metric">
             <div class="metric-heading"><span>Move budget</span><span class="metric-icon">↗</span></div>
-            <strong><span id="movesValue">9</span><small>moves left</small></strong>
+            <strong><span id="movesValue">11</span><small>moves left</small></strong>
             <div class="budget-track" aria-hidden="true"><span id="budgetBar"></span></div>
           </div>
           <div class="metric">
@@ -74,6 +74,28 @@
             <strong id="levelValue">01 <small>/ 02</small></strong>
             <small id="levelName">Frostline</small>
           </div>
+        </section>
+
+        <section class="filter-panel" aria-label="Analyzer rotation controls">
+          <div class="section-row">
+            <p class="section-label">Analyzer rotation</p>
+            <span class="small-tag">15° / turn</span>
+          </div>
+          <div class="filter-readout">
+            <div class="filter-dial" id="filterDial" aria-hidden="true">
+              <span class="filter-axis"></span>
+            </div>
+            <div class="filter-values">
+              <strong><span id="filterAngleValue">30</span>°</strong>
+              <small>Gate target <b><span id="filterTargetValue">60</span>°</b></small>
+              <span class="filter-status" id="filterStatus" data-aligned="false">Gate locked</span>
+            </div>
+          </div>
+          <div class="filter-buttons">
+            <button class="secondary-button filter-button" id="rotateFilterLeft" aria-label="Rotate analyzer counterclockwise 15 degrees">↶ −15°</button>
+            <button class="secondary-button filter-button" id="rotateFilterRight" aria-label="Rotate analyzer clockwise 15 degrees">+15° ↷</button>
+          </div>
+          <p class="filter-hint">Each turn costs 1 move. Press <kbd>Q</kbd>/<kbd>E</kbd> or use the controls.</p>
         </section>
 
         <div class="hud-message" id="hudMessage" aria-live="polite">
@@ -103,6 +125,7 @@
         <div class="legend" aria-label="Map legend">
           <span><i class="legend-refund"></i> +3 move refund</span>
           <span><i class="legend-hazard"></i> −2 moves, −1 integrity</span>
+          <span><i class="legend-filter"></i> Polarized gate</span>
           <span><i class="legend-exit"></i> Extraction</span>
         </div>
 

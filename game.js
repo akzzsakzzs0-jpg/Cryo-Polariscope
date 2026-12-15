@@ -13,13 +13,14 @@
     {
       name: "Frostline",
       title: "Ice-core survey",
-      description: "Cross the fracture belt and reach the extraction beacon.",
-      moves: 9,
+      description: "Align the 60° polarizer gate, then reach the extraction beacon.",
+      moves: 11,
+      filterTarget: 60,
       map: [
         "#########",
         "#S..#..E#",
         "#.#.#.#.#",
-        "#.#R...F#",
+        "#.#R.P.F#",
         "#...###.#",
         "#F......#",
         "#########"
@@ -28,15 +29,16 @@
     {
       name: "Blue Maw",
       title: "Deep-ice recovery",
-      description: "A longer route with two refund crystals and multiple fracture zones.",
-      moves: 17,
+      description: "Align the 120° polarizer gate, collect refunds, and reach extraction.",
+      moves: 20,
+      filterTarget: 120,
       map: [
         "###########",
         "#S...#...E#",
         "#.#..#.#..#",
         "#.#R...F..#",
         "#...##....#",
-        "#F.R...#..#",
+        "#F.R.P.#..#",
         "#...#....F#",
         "###########"
       ]
@@ -49,6 +51,7 @@
     map: levels[0].map.map((row) => row.split("")),
     player: { x: 1, y: 1 },
     movesLeft: levels[0].moves,
+    filterAngle: 30,
     integrity: 3,
     refunds: 0,
     collected: new Set(),
@@ -111,6 +114,7 @@
     const level = levels[index];
     state.map = level.map.map((row) => row.split(""));
     state.movesLeft = level.moves;
+    state.filterAngle = 30;
     state.integrity = 3;
     state.refunds = 0;
     state.collected = new Set();
