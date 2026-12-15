@@ -10,6 +10,7 @@
     document.getElementById("rotateFilterLeft"),
     document.getElementById("rotateFilterRight")
   ];
+  const valveButtons = Array.from(document.querySelectorAll(".valve-option"));
   const soundButton = document.getElementById("soundButton");
   const hudMessage = document.getElementById("hudMessage");
 
@@ -17,14 +18,15 @@
     {
       name: "Frostline",
       title: "Ice-core survey",
-      description: "Align the 60° polarizer gate, then reach the extraction beacon.",
-      moves: 11,
+      description: "Set Crossflow, align the 60° polarizer, and reach extraction.",
+      moves: 12,
       filterTarget: 60,
+      valveTarget: 1,
       map: [
         "#########",
         "#S..#..E#",
         "#.#.#.#.#",
-        "#.#R.P.F#",
+        "#.#R.PVF#",
         "#...###.#",
         "#F......#",
         "#########"
@@ -33,20 +35,27 @@
     {
       name: "Blue Maw",
       title: "Deep-ice recovery",
-      description: "Align the 120° polarizer gate, collect refunds, and reach extraction.",
-      moves: 20,
+      description: "Set Deep Freeze, align the 120° polarizer, and reach extraction.",
+      moves: 21,
       filterTarget: 120,
+      valveTarget: 2,
       map: [
         "###########",
         "#S...#...E#",
         "#.#..#.#..#",
         "#.#R...F..#",
         "#...##....#",
-        "#F.R.P.#..#",
+        "#F.R.PV#..#",
         "#...#....F#",
         "###########"
       ]
     }
+  ];
+
+  const valveArrangements = [
+    { name: "Rime", shortName: "Rime", icon: "❄" },
+    { name: "Crossflow", shortName: "Flow", icon: "⇄" },
+    { name: "Deep Freeze", shortName: "Deep", icon: "◆" }
   ];
 
   const state = {
@@ -56,6 +65,7 @@
     player: { x: 1, y: 1 },
     movesLeft: levels[0].moves,
     filterAngle: 30,
+    valveArrangement: 0,
     integrity: 3,
     refunds: 0,
     collected: new Set(),
@@ -119,6 +129,7 @@
     state.map = level.map.map((row) => row.split(""));
     state.movesLeft = level.moves;
     state.filterAngle = 30;
+    state.valveArrangement = 0;
     state.integrity = 3;
     state.refunds = 0;
     state.collected = new Set();

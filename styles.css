@@ -119,6 +119,22 @@ canvas { display: block; width: 100%; height: 100%; }
 .filter-button:hover:not(:disabled) { border-color: rgba(167, 139, 250, .58); background: rgba(167, 139, 250, .13); }
 .filter-hint { margin: 8px 0 0; color: #8299a9; font-size: .65rem; line-height: 1.5; }
 
+.valve-panel { margin-top: 9px; padding: 11px 12px; border: 1px solid rgba(98, 229, 245, .22); border-radius: 11px; background: linear-gradient(145deg, rgba(13, 43, 55, .82), rgba(11, 24, 42, .92)); }
+.valve-readout { display: flex; align-items: center; gap: 10px; margin: 9px 0; }
+.valve-icon { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(98, 229, 245, .32); border-radius: 9px; color: var(--cyan); background: rgba(98, 229, 245, .08); font-size: 1.1rem; }
+.valve-readout > div { display: grid; gap: 2px; }
+.valve-readout strong { color: #a9efff; font-size: .84rem; }
+.valve-readout small { color: #8199aa; font-size: .65rem; }
+.valve-readout small b { color: #c4b1ff; }
+.valve-status { color: #ffb6c0; font-size: .64rem; font-weight: 700; }
+.valve-status[data-ready="true"] { color: #9af4c9; }
+.valve-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.valve-option { min-width: 0; min-height: 32px; padding: 0 4px; border: 1px solid rgba(151, 213, 242, .17); border-radius: 8px; color: #9bb0c0; background: rgba(5, 16, 26, .62); cursor: pointer; font-size: .62rem; transition: background .14s ease, border-color .14s ease, color .14s ease; }
+.valve-option[aria-pressed="true"] { border-color: rgba(98, 229, 245, .58); color: #baf6ff; background: rgba(50, 154, 174, .2); box-shadow: inset 0 0 12px rgba(98, 229, 245, .07); }
+.valve-option:hover:not(:disabled) { border-color: rgba(98, 229, 245, .4); }
+.valve-option:disabled { opacity: .42; cursor: not-allowed; }
+.valve-hint { margin: 7px 0 0; color: #8299a9; font-size: .64rem; }
+
 .hud-message { display: flex; align-items: center; gap: 9px; min-height: 45px; margin-top: 11px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; color: #a9bdcb; background: rgba(5, 16, 26, .32); font-size: .73rem; line-height: 1.4; }
 .hud-message[data-tone="good"] { color: #9af4c9; border-color: rgba(104, 239, 178, .35); background: rgba(104, 239, 178, .07); }
 .hud-message[data-tone="danger"] { color: var(--red); border-color: rgba(255, 130, 145, .35); background: rgba(255, 130, 145, .07); }
@@ -142,6 +158,7 @@ kbd { margin: 0 2px; padding: 1px 5px; border: 1px solid rgba(151, 213, 242, .18
 .legend-refund { background: var(--cyan); box-shadow: 0 0 8px rgba(98, 229, 245, .6); }
 .legend-hazard { background: var(--red); box-shadow: 0 0 8px rgba(255, 130, 145, .5); }
 .legend-filter { background: var(--violet); box-shadow: 0 0 8px rgba(167, 139, 250, .5); }
+.legend-valve { background: var(--cyan); box-shadow: 0 0 8px rgba(98, 229, 245, .5); }
 .legend-exit { background: #82f2b1; box-shadow: 0 0 8px rgba(130, 242, 177, .5); }
 
 .panel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
@@ -171,7 +188,7 @@ footer { padding: 15px 3px 0; color: #657f91; font-size: .7rem; }
 @media (max-width: 720px) {
   .layout { grid-template-columns: 1fr; }
   .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
-  .mission-card, .hud-grid, .filter-panel, .hud-message, .movement-section, .legend, .panel-actions { grid-column: 1 / -1; }
+  .mission-card, .hud-grid, .filter-panel, .valve-panel, .hud-message, .movement-section, .legend, .panel-actions { grid-column: 1 / -1; }
   .hud-grid { grid-template-columns: repeat(4, 1fr); }
   .movement-section { margin-top: 14px; }
   .legend { grid-template-columns: 1fr 1fr; }

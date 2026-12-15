@@ -29,13 +29,13 @@
           <span class="live"><span class="live-dot"></span> Cryo link stable</span>
         </div>
         <div class="canvas-wrap">
-          <canvas id="gameCanvas" aria-label="Grid maze. Rotate the analyzer to align the polarized gate, then reach the green exit. Collect refunds and avoid fractures."></canvas>
+          <canvas id="gameCanvas" aria-label="Grid maze. Set the frost-valve arrangement and analyzer to pass frozen gates, collect refunds, and reach extraction."></canvas>
           <div class="overlay" id="gameOverlay">
             <div class="overlay-card">
               <div class="overlay-icon" id="overlayIcon" aria-hidden="true">❄</div>
               <p class="eyebrow" id="overlayEyebrow">Mission briefing</p>
               <h2 id="overlayTitle">The ice is shifting</h2>
-              <p id="overlayMessage">Reach the extraction beacon before your move budget runs out. Rotate the analyzer to align the polarized gate. Refund crystals add moves; frost fractures cost moves and integrity.</p>
+              <p id="overlayMessage">Reach extraction by matching the analyzer and frost-valve arrangement to the gates. Refund crystals add moves; fractures cost moves and integrity.</p>
               <button class="primary-button" id="overlayButton">Start Level 1</button>
             </div>
           </div>
@@ -56,7 +56,7 @@
         <section class="hud-grid" aria-label="Mission HUD">
           <div class="metric budget-metric">
             <div class="metric-heading"><span>Move budget</span><span class="metric-icon">↗</span></div>
-            <strong><span id="movesValue">11</span><small>moves left</small></strong>
+            <strong><span id="movesValue">12</span><small>moves left</small></strong>
             <div class="budget-track" aria-hidden="true"><span id="budgetBar"></span></div>
           </div>
           <div class="metric">
@@ -98,6 +98,27 @@
           <p class="filter-hint">Each turn costs 1 move. Press <kbd>Q</kbd>/<kbd>E</kbd> or use the controls.</p>
         </section>
 
+        <section class="valve-panel" aria-label="Frost-valve arrangements">
+          <div class="section-row">
+            <p class="section-label">Frost-valve arrangement</p>
+            <span class="small-tag">1 move / change</span>
+          </div>
+          <div class="valve-readout">
+            <span class="valve-icon" id="valveIcon" aria-hidden="true">❄</span>
+            <div>
+              <strong id="valveName">Rime</strong>
+              <small>Gate requires <b id="valveTargetName">Crossflow</b></small>
+              <span class="valve-status" id="valveStatus" data-ready="false">Valve gate locked</span>
+            </div>
+          </div>
+          <div class="valve-options" role="group" aria-label="Choose a frost-valve arrangement">
+            <button class="valve-option" data-valve="0" aria-pressed="true">❄ Rime</button>
+            <button class="valve-option" data-valve="1" aria-pressed="false">⇄ Flow</button>
+            <button class="valve-option" data-valve="2" aria-pressed="false">◆ Deep</button>
+          </div>
+          <p class="valve-hint">Press <kbd>Z</kbd>/<kbd>X</kbd> to cycle arrangements.</p>
+        </section>
+
         <div class="hud-message" id="hudMessage" aria-live="polite">
           <span class="message-icon" id="messageIcon">◉</span>
           <span id="messageText">Collect the cyan crystals to refund moves.</span>
@@ -126,6 +147,7 @@
           <span><i class="legend-refund"></i> +3 move refund</span>
           <span><i class="legend-hazard"></i> −2 moves, −1 integrity</span>
           <span><i class="legend-filter"></i> Polarized gate</span>
+          <span><i class="legend-valve"></i> Frost-valve gate</span>
           <span><i class="legend-exit"></i> Extraction</span>
         </div>
 
