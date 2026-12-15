@@ -490,15 +490,15 @@
     ctx.globalAlpha = 1;
   }
 
-  function roundedRect(context, x, y, width, height, radius) {
+  function roundedRect(x, y, width, height, radius) {
     const r = Math.min(radius, width / 2, height / 2);
-    context.beginPath();
-    context.moveTo(x + r, y);
-    context.arcTo(x + width, y, x + width, y + height, r);
-    context.arcTo(x + width, y + height, x, y + height, r);
-    context.arcTo(x, y + height, x, y, r);
-    context.arcTo(x, y, x + width, y, r);
-    context.closePath();
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + width, y, x + width, y + height, r);
+    ctx.arcTo(x + width, y + height, x, y + height, r);
+    ctx.arcTo(x, y + height, x, y, r);
+    ctx.arcTo(x, y, x + width, y, r);
+    ctx.closePath();
   }
 
   moveButtons.forEach((button) => {
@@ -512,7 +512,7 @@
     if (state.overlayAction) state.overlayAction();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.repeat || event.target instanceof HTMLButtonElement) return;
+    if (event.repeat || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) return;
     const directions = {
       ArrowUp: [0, -1], w: [0, -1],
       ArrowDown: [0, 1], s: [0, 1],
