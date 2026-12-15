@@ -66,9 +66,9 @@
   };
 
   const colors = {
-    floor: "#14394b",
-    wall: "#091827",
-    grid: "rgba(141, 207, 231, .2)",
+    floor: "#184a62",
+    wall: "#10172d",
+    grid: "rgba(141, 207, 231, .28)",
     cyan: "#62e5f5",
     red: "#ff8291",
     green: "#82f2b1"
@@ -326,9 +326,9 @@
     state.frameTime = time;
     ctx.clearRect(0, 0, state.width, state.height);
     const background = ctx.createLinearGradient(0, 0, state.width, state.height);
-    background.addColorStop(0, "#091a29");
-    background.addColorStop(.55, "#10263c");
-    background.addColorStop(1, "#071522");
+    background.addColorStop(0, "#0b1c31");
+    background.addColorStop(.55, "#172542");
+    background.addColorStop(1, "#081a2a");
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, state.width, state.height);
 
@@ -354,6 +354,9 @@
 
   function drawBoard(metrics, time) {
     const { cell, x: startX, y: startY } = metrics;
+    const floorColors = state.levelIndex === 0
+      ? ["#184a62", "#1a4168", "#1c5360", "#203e69"]
+      : ["#23435f", "#293f6b", "#214d65", "#303e70"];
     for (let y = 0; y < state.map.length; y++) {
       for (let x = 0; x < state.map[y].length; x++) {
         const px = startX + x * cell;
@@ -362,11 +365,11 @@
         const inset = Math.max(1, cell * .045);
         const size = cell - inset * 2;
 
-        ctx.fillStyle = tile === "#" ? colors.wall : colors.floor;
+        ctx.fillStyle = tile === "#" ? colors.wall : floorColors[(x + y * 2) % floorColors.length];
         roundedRect(px + inset, py + inset, size, size, Math.max(3, cell * .1));
         ctx.fill();
-        ctx.strokeStyle = colors.grid;
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = tile === "#" ? "rgba(137, 147, 205, .2)" : colors.grid;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
 
         if (tile === "F") drawFracture(px, py, cell, time);
