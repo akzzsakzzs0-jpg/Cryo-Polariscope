@@ -4,84 +4,115 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07121e">
-  <title>Cryo Polariscope</title>
+  <title>Cryo Polariscope — Fracture Run</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
 </head>
 <body>
   <main class="app">
-    <header>
+    <header class="site-header">
       <div>
-        <p class="eyebrow">Optics lab · Mission 01</p>
-        <h1>Cryo Polariscope</h1>
-        <p class="subtitle">Read the frozen stress. Tune the light. Find the exact match.</p>
+        <p class="eyebrow">Cryo Polariscope · Field operation</p>
+        <h1>Fracture <span>Run</span></h1>
+        <p class="subtitle">Guide the survey drone through the ice. Every move counts.</p>
       </div>
-      <div id="runStatus" class="status-pill paused"><span class="status-dot"></span><span id="statusText">Lab on standby</span></div>
+      <div class="status-pill" id="runStatus" data-state="ready">
+        <span class="status-dot"></span>
+        <span id="statusText">Awaiting launch</span>
+      </div>
     </header>
 
     <div class="layout">
-      <section class="stage" aria-label="Cryogenic chamber visualization">
-        <div class="stage-top"><span>01 / Cryogenic chamber</span><span class="live">Optical sensor active</span></div>
+      <section class="stage" aria-label="Cryogenic maze">
+        <div class="stage-top">
+          <span id="levelLabel">LEVEL 1 / 2</span>
+          <span class="live"><span class="live-dot"></span> Cryo link stable</span>
+        </div>
         <div class="canvas-wrap">
-          <canvas id="labCanvas" aria-label="Animated view of the cryogenic specimen, polarized light, and stress fringes"></canvas>
-          <div class="overlay" id="startOverlay">
+          <canvas id="gameCanvas" aria-label="Grid maze. Move the drone to the green exit, collect cyan move refunds, and avoid red frost fractures."></canvas>
+          <div class="overlay" id="gameOverlay">
             <div class="overlay-card">
-              <div class="overlay-icon">❄</div>
-              <h2>Enter the cryo lab</h2>
-              <p>Rotate the analyzer and set the frost valve until the specimen's live stress fingerprint matches the mission target.</p>
-              <button class="primary-button" id="startButton">Initialize experiment</button>
+              <div class="overlay-icon" id="overlayIcon" aria-hidden="true">❄</div>
+              <p class="eyebrow" id="overlayEyebrow">Mission briefing</p>
+              <h2 id="overlayTitle">The ice is shifting</h2>
+              <p id="overlayMessage">Reach the extraction beacon before your move budget runs out. Refund crystals add moves; frost fractures cost moves and integrity.</p>
+              <button class="primary-button" id="overlayButton">Start Level 1</button>
             </div>
           </div>
         </div>
+        <div class="stage-footer">
+          <span>DRONE <b id="droneCoords">—</b></span>
+          <span id="effectMessage" aria-live="polite">Find the exit beacon.</span>
+        </div>
       </section>
 
-      <aside class="panel" aria-label="Experiment controls">
-        <div class="mission">
-          <p class="section-label">Current mission</p>
-          <strong>Calibrate the ice core</strong>
-          <p>Recreate the reference stress pattern. Match both the analyzer angle and chamber temperature to lock the readout.</p>
+      <aside class="panel" aria-label="Mission controls and status">
+        <section class="mission-card">
+          <p class="section-label">Current objective</p>
+          <h2 id="missionTitle">Ice-core survey</h2>
+          <p id="missionDescription">Navigate the chamber and reach the extraction beacon.</p>
+        </section>
+
+        <section class="hud-grid" aria-label="Mission HUD">
+          <div class="metric budget-metric">
+            <div class="metric-heading"><span>Move budget</span><span class="metric-icon">↗</span></div>
+            <strong><span id="movesValue">9</span><small>moves left</small></strong>
+            <div class="budget-track" aria-hidden="true"><span id="budgetBar"></span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-heading"><span>Integrity</span><span class="metric-icon">◇</span></div>
+            <strong id="integrityValue">♥ ♥ ♥</strong>
+            <small>fracture hits</small>
+          </div>
+          <div class="metric">
+            <div class="metric-heading"><span>Refunds</span><span class="metric-icon">✦</span></div>
+            <strong id="refundValue">0</strong>
+            <small>crystals collected</small>
+          </div>
+          <div class="metric">
+            <div class="metric-heading"><span>Level</span><span class="metric-icon">⌖</span></div>
+            <strong id="levelValue">01 <small>/ 02</small></strong>
+            <small id="levelName">Frostline</small>
+          </div>
+        </section>
+
+        <div class="hud-message" id="hudMessage" aria-live="polite">
+          <span class="message-icon" id="messageIcon">◉</span>
+          <span id="messageText">Collect the cyan crystals to refund moves.</span>
         </div>
 
-        <div class="control-group">
-          <div class="control-heading">
-            <p class="section-label">Analyzer rotation</p>
-            <span class="readout"><span id="angleValue">45</span>°</span>
+        <section class="movement-section">
+          <div class="section-row">
+            <p class="section-label">Movement controls</p>
+            <span class="small-tag">1 tile / move</span>
           </div>
-          <div class="button-row">
-            <button class="control-button" id="rotateLeft" aria-label="Rotate analyzer counterclockwise">↶ &nbsp;− 5°</button>
-            <button class="control-button" id="rotateRight" aria-label="Rotate analyzer clockwise">+ 5° &nbsp;↷</button>
+          <div class="dpad" aria-label="Directional movement controls">
+            <span></span>
+            <button class="move-button" data-dx="0" data-dy="-1" aria-label="Move up">↑</button>
+            <span></span>
+            <button class="move-button" data-dx="-1" data-dy="0" aria-label="Move left">←</button>
+            <button class="move-button center-button" id="waitButton" aria-label="Wait one turn">•</button>
+            <button class="move-button" data-dx="1" data-dy="0" aria-label="Move right">→</button>
+            <span></span>
+            <button class="move-button" data-dx="0" data-dy="1" aria-label="Move down">↓</button>
+            <span></span>
           </div>
-          <input class="slider" id="angleSlider" type="range" min="0" max="180" step="1" value="45" aria-label="Analyzer angle">
-          <div class="scale"><span>0° · parallel</span><span>90° · crossed</span><span>180°</span></div>
+          <p class="keyboard-hint">Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys. Walls don't spend moves.</p>
+        </section>
+
+        <div class="legend" aria-label="Map legend">
+          <span><i class="legend-refund"></i> +3 move refund</span>
+          <span><i class="legend-hazard"></i> −2 moves, −1 integrity</span>
+          <span><i class="legend-exit"></i> Extraction</span>
         </div>
 
-        <div class="control-group">
-          <div class="control-heading">
-            <p class="section-label">Frost valve</p>
-            <span class="readout"><span id="tempValue">−40</span>°C</span>
-          </div>
-          <input class="slider" id="tempSlider" type="range" min="-80" max="0" step="1" value="-40" aria-label="Chamber temperature">
-          <div class="scale"><span>−80° · deep freeze</span><span>0° · thaw</span></div>
-          <p class="hint" style="margin-top:11px">Valve setting shifts the core's stress response and the clarity of the fringe lines.</p>
+        <div class="panel-actions">
+          <button class="secondary-button" id="restartButton">Restart level</button>
+          <button class="secondary-button sound-button" id="soundButton" aria-pressed="false">Sound: off</button>
         </div>
-
-        <div class="readouts">
-          <div class="metric"><span>Light transmission</span><strong id="transmission">50%</strong></div>
-          <div class="metric"><span>Fringe clarity</span><strong id="clarity">68%</strong></div>
-        </div>
-        <div class="match-state" id="matchState" aria-live="polite">
-          <span class="match-icon">◉</span><span>Adjust the analyzer and frost valve to resolve the stress fingerprint.</span>
-        </div>
-        <div class="divider"></div>
-        <div class="bottom-row">
-          <button class="primary-button" id="checkButton">Check alignment</button>
-          <button class="secondary-button" id="resetButton">Reset</button>
-        </div>
-        <p class="keyboard-hint">Keyboard: ← / → rotate analyzer · Space checks alignment · R resets the experiment</p>
       </aside>
     </div>
-    <footer>Polarized light reveals invisible stress. Find the exact readout to complete the calibration.</footer>
+    <footer>Plan your route. Refund crystals restore three moves. Three fracture hits end the run.</footer>
   </main>
-
-  <script src="game.js" defer></script>
 </body>
 </html>
