@@ -412,6 +412,7 @@
 
         if (tile === "F") drawFracture(px, py, cell, time);
         if (tile === "R" && !state.collected.has(`${x},${y}`)) drawRefund(px, py, cell, time);
+        if (tile === "P") drawPolarizerGate(px, py, cell, time);
         if (tile === "E") drawExit(px, py, cell, time);
         if (tile === "S" && state.phase !== "playing" && state.phase !== "won" && state.phase !== "lost") {
           ctx.fillStyle = "rgba(98, 229, 245, .12)";
@@ -488,6 +489,41 @@
     ctx.textBaseline = "middle";
     ctx.fillText("E", cx, cy);
     ctx.textBaseline = "alphabetic";
+  }
+
+  function drawPolarizerGate(x, y, cell, time) {
+    const cx = x + cell / 2, cy = y + cell / 2;
+    const targetAngle = levels[state.levelIndex].filterTarget;
+    const aligned = state.filterAngle === targetAngle;
+    const radius = cell * (.29 + Math.sin(time / 300) * .012);
+    ctx.save();
+    ctx.shadowColor = aligned ? colors.green : "#a78bfa";
+    ctx.shadowBlur = cell * .2;
+    ctx.fillStyle = aligned ? "rgba(130, 242, 177, .13)" : "rgba(167, 139, 250, .13)";
+    ctx.beginPath(); ctx.arc(cx, cy, radius * 1.3, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = aligned ? colors.green : "rgba(167, 139, 250, .85)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.stroke();
+    ctx.translate(cx, cy);
+    ctx.lineCap = "round";
+    ctx.lineWidth = Math.max(2, cell * .045);
+    ctx.beginPath();
+    ctx.rotate(targetAngle * Math.PI / 180);
+    ctx.moveTo(-radius * .72, 0);
+    ctx.lineTo(radius * .72, 0);
+    ctx.strokeStyle = aligned ? colors.green : "rgba(167, 139, 250, .9)";
+    ctx.stroke();
+    ctx.rotate((state.filterAngle - targetAngle) * Math.PI / 180);
+    ctx.beginPath();
+    ctx.moveTo(-radius * .56, 0);
+    ctx.lineTo(radius * .56, 0);
+    ctx.strokeStyle = colors.cyan;
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = aligned ? "#c9ffdd" : "#e2d9ff";
+    ctx.font = `700 ${Math.max(8, cell * .12)}px system-ui, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText("POL", cx, cy + cell * .39);
   }
 
   function drawPlayer(cx, cy, cell, time) {
