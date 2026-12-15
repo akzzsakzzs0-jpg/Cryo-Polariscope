@@ -66,9 +66,9 @@
   };
 
   const colors = {
-    floor: "#102a3b",
-    wall: "#081522",
-    grid: "rgba(141, 207, 231, .12)",
+    floor: "#14394b",
+    wall: "#091827",
+    grid: "rgba(141, 207, 231, .2)",
     cyan: "#62e5f5",
     red: "#ff8291",
     green: "#82f2b1"
@@ -327,7 +327,7 @@
     ctx.clearRect(0, 0, state.width, state.height);
     const background = ctx.createLinearGradient(0, 0, state.width, state.height);
     background.addColorStop(0, "#091a29");
-    background.addColorStop(.55, "#0b2333");
+    background.addColorStop(.55, "#10263c");
     background.addColorStop(1, "#071522");
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, state.width, state.height);
