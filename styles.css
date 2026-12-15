@@ -101,7 +101,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .small-tag { color: #718b9c; font-size: .65rem; }
 .dpad { display: grid; grid-template: repeat(3, 39px) / repeat(3, 1fr); gap: 5px; width: 158px; margin: 12px auto 8px; }
 .move-button { border: 1px solid rgba(151, 213, 242, .2); border-radius: 9px; color: #dff9ff; background: rgba(113, 179, 210, .08); cursor: pointer; font-size: 1.2rem; transition: background .14s ease, border-color .14s ease, transform .14s ease; touch-action: manipulation; }
-.move-button:hover:not(:disabled) { border-color: rgba(98, 229, 245, .55); background: rgba(98, 229, 245, .14); }
+.move-button:hover:not(:disabled) { border-color: rgba(167, 139, 250, .65); background: rgba(167, 139, 250, .14); box-shadow: 0 0 14px rgba(167, 139, 250, .12); }
 .move-button:active:not(:disabled) { transform: scale(.95); }
 .move-button:disabled { opacity: .35; cursor: not-allowed; }
 .center-glyph { display: grid; place-items: center; color: #6f8796; font-size: 1.15rem; }
@@ -124,7 +124,7 @@ button:active { transform: translateY(1px); }
 button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 
-.overlay { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 22px; background: rgba(4, 13, 22, .76); text-align: center; transition: opacity .22s ease, visibility .22s ease; }
+.overlay { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 22px; background: rgba(4, 13, 22, .68); text-align: center; transition: opacity .22s ease, visibility .22s ease; }
 .overlay.hidden { visibility: hidden; opacity: 0; pointer-events: none; }
 .overlay-card { max-width: 430px; }
 .overlay-icon { color: var(--cyan); font-size: 2.5rem; filter: drop-shadow(0 0 16px rgba(98, 229, 245, .5)) drop-shadow(0 0 24px rgba(167, 139, 250, .36)); }
