@@ -240,6 +240,13 @@
       playTone("blocked");
       return;
     }
+    if (tile === "V" && state.valveArrangement !== levels[state.levelIndex].valveTarget) {
+      const target = valveArrangements[levels[state.levelIndex].valveTarget].name;
+      setMessage(`Frost valve locked — select ${target} to open this passage.`, "info");
+      document.getElementById("effectMessage").textContent = `Valve locked: ${target} required`;
+      playTone("blocked");
+      return;
+    }
     if (tile === "#") {
       document.getElementById("effectMessage").textContent = "Solid ice — choose another route.";
       playTone("blocked");
@@ -297,6 +304,29 @@
     if (state.movesLeft <= 0) finishLevel(false, "Move budget exhausted while rotating the analyzer.");
   }
 
+  function setValveArrangement(index) {
+    if (state.phase !== "playing" || !Number.isInteger(index) || index < 0 || index >= valveArrangements.length) return;
+    if (index === state.valveArrangement) return;
+    if (state.movesLeft <= 0) return;
+    state.valveArrangement = index;
+    state.movesLeft -= 1;
+    const ready = index === levels[state.levelIndex].valveTarget;
+    const arrangement = valveArrangements[index].name;
+    setMessage(
+      ready ? `${arrangement} arrangement set — frost-valve gate unlocked.` : `${arrangement} arrangement selected. Check the gate requirement.`,
+      ready ? "good" : "info"
+    );
+    document.getElementById("effectMessage").textContent = `${arrangement} valve arrangement active.`;
+    playTone("valve");
+    updateHud();
+    if (state.movesLeft <= 0) finishLevel(false, "Move budget exhausted while tuning the frost valve.");
+  }
+
+  function cycleValveArrangement(direction) {
+    const next = (state.valveArrangement + direction + valveArrangements.length) % valveArrangements.length;
+    setValveArrangement(next);
+  }
+
   function updateHud() {
     const level = levels[state.levelIndex] || levels[0];
     const maxMoves = level.moves;
@@ -313,6 +343,19 @@
     const filterStatus = document.getElementById("filterStatus");
     filterStatus.textContent = aligned ? "Gate aligned" : "Gate locked";
     filterStatus.dataset.aligned = String(aligned);
+    const arrangement = valveArrangements[state.valveArrangement];
+    const targetArrangement = valveArrangements[level.valveTarget];
+    document.getElementById("valveName").textContent = arrangement.name;
+    document.getElementById("valveTargetName").textContent = targetArrangement.name;
+    document.getElementById("valveIcon").textContent = arrangement.icon;
+    const valveReady = state.valveArrangement === level.valveTarget;
+    const valveStatus = document.getElementById("valveStatus");
+    valveStatus.textContent = valveReady ? "Valve gate unlocked" : "Valve gate locked";
+    valveStatus.dataset.ready = String(valveReady);
+    valveButtons.forEach((button, index) => {
+      button.setAttribute("aria-pressed", String(index === state.valveArrangement));
+      button.disabled = state.phase !== "playing" || state.movesLeft <= 0;
+    });
     moveButtons.forEach((button) => { button.disabled = state.phase !== "playing"; });
     filterButtons.forEach((button) => { button.disabled = state.phase !== "playing" || state.movesLeft <= 0; });
   }
@@ -350,6 +393,7 @@
       move: [340, .045, "sine"],
       blocked: [120, .075, "triangle"],
       rotate: [520, .08, "sine"],
+      valve: [430, .12, "triangle"],
       refund: [720, .18, "sine"],
       hazard: [95, .22, "sawtooth"],
       win: [880, .32, "sine"],
@@ -425,6 +469,7 @@
         if (tile === "F") drawFracture(px, py, cell, time);
         if (tile === "R" && !state.collected.has(`${x},${y}`)) drawRefund(px, py, cell, time);
         if (tile === "P") drawPolarizerGate(px, py, cell, time);
+        if (tile === "V") drawValveGate(px, py, cell, time);
         if (tile === "E") drawExit(px, py, cell, time);
         if (tile === "S" && state.phase !== "playing" && state.phase !== "won" && state.phase !== "lost") {
           ctx.fillStyle = "rgba(98, 229, 245, .12)";
@@ -538,6 +583,35 @@
     ctx.fillText("POL", cx, cy + cell * .39);
   }
 
+  function drawValveGate(x, y, cell, time) {
+    const cx = x + cell / 2, cy = y + cell / 2;
+    const target = levels[state.levelIndex].valveTarget;
+    const ready = state.valveArrangement === target;
+    const radius = cell * (.27 + Math.sin(time / 330) * .012);
+    ctx.save();
+    ctx.shadowColor = ready ? colors.green : "#62e5f5";
+    ctx.shadowBlur = cell * .18;
+    ctx.strokeStyle = ready ? colors.green : "rgba(98, 229, 245, .8)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.stroke();
+    ctx.translate(cx, cy);
+    ctx.rotate(state.valveArrangement * Math.PI / 3);
+    ctx.lineCap = "round";
+    ctx.lineWidth = Math.max(2, cell * .045);
+    ctx.beginPath();
+    ctx.moveTo(-radius * .58, 0);
+    ctx.lineTo(radius * .58, 0);
+    ctx.moveTo(0, -radius * .48);
+    ctx.lineTo(0, radius * .48);
+    ctx.strokeStyle = ready ? "#c9ffdd" : "#baf6ff";
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = ready ? "#c9ffdd" : "#baf6ff";
+    ctx.font = `700 ${Math.max(8, cell * .11)}px system-ui, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText("VALVE", cx, cy + cell * .39);
+  }
+
   function drawPlayer(cx, cy, cell, time) {
     const radius = cell * .22;
     ctx.save();
@@ -595,6 +669,9 @@
   });
   document.getElementById("rotateFilterLeft").addEventListener("click", () => rotateFilter(-1));
   document.getElementById("rotateFilterRight").addEventListener("click", () => rotateFilter(1));
+  valveButtons.forEach((button) => {
+    button.addEventListener("click", () => setValveArrangement(Number(button.dataset.valve)));
+  });
 
   document.getElementById("restartButton").addEventListener("click", () => {
     startLevel(state.levelIndex);
@@ -617,6 +694,9 @@
     } else if (event.key.toLowerCase() === "q" || event.key.toLowerCase() === "e") {
       event.preventDefault();
       rotateFilter(event.key.toLowerCase() === "q" ? -1 : 1);
+    } else if (event.key.toLowerCase() === "z" || event.key.toLowerCase() === "x") {
+      event.preventDefault();
+      cycleValveArrangement(event.key.toLowerCase() === "z" ? -1 : 1);
     }
   });
 
