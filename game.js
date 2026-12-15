@@ -338,6 +338,7 @@
     const presets = {
       move: [340, .045, "sine"],
       blocked: [120, .075, "triangle"],
+      rotate: [520, .08, "sine"],
       refund: [720, .18, "sine"],
       hazard: [95, .22, "sawtooth"],
       win: [880, .32, "sine"],
@@ -581,6 +582,8 @@
   moveButtons.forEach((button) => {
     button.addEventListener("click", () => move(Number(button.dataset.dx), Number(button.dataset.dy)));
   });
+  document.getElementById("rotateFilterLeft").addEventListener("click", () => rotateFilter(-1));
+  document.getElementById("rotateFilterRight").addEventListener("click", () => rotateFilter(1));
 
   document.getElementById("restartButton").addEventListener("click", () => {
     startLevel(state.levelIndex);
@@ -600,6 +603,9 @@
     if (direction) {
       event.preventDefault();
       move(direction[0], direction[1]);
+    } else if (event.key.toLowerCase() === "q" || event.key.toLowerCase() === "e") {
+      event.preventDefault();
+      rotateFilter(event.key.toLowerCase() === "q" ? -1 : 1);
     }
   });
 

@@ -171,7 +171,7 @@ footer { padding: 15px 3px 0; color: #657f91; font-size: .7rem; }
 @media (max-width: 720px) {
   .layout { grid-template-columns: 1fr; }
   .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
-  .mission-card, .hud-grid, .hud-message, .movement-section, .legend, .panel-actions { grid-column: 1 / -1; }
+  .mission-card, .hud-grid, .filter-panel, .hud-message, .movement-section, .legend, .panel-actions { grid-column: 1 / -1; }
   .hud-grid { grid-template-columns: repeat(4, 1fr); }
   .movement-section { margin-top: 14px; }
   .legend { grid-template-columns: 1fr 1fr; }
